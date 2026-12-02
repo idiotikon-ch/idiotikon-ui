@@ -1,5 +1,15 @@
 <template>
-  <v-card-title :class="titleClass">
+  <!-- with title-actions (e.g. back button): title and buttons in one row -->
+  <div v-if="$slots['title-actions']" class="title-row">
+    <v-card-title :class="titleClass">
+      <a v-if="url && titleLink" :href="url" @click="$emit('title-click', $event)">
+        {{ title }}
+      </a>
+      <span v-else>{{ title }}</span>
+    </v-card-title>
+    <slot name="title-actions" />
+  </div>
+  <v-card-title v-else :class="titleClass">
     <a v-if="url && titleLink" :href="url" @click="$emit('title-click', $event)">
       {{ title }}
     </a>

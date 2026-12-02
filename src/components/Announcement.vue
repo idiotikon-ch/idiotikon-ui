@@ -1,10 +1,10 @@
 <template>
   <!-- Detail View: FocusCard -->
   <FocusCard v-if="!teaserOnly && detailView">
-    <v-btn v-if="backLink" @click="$emit('back')" class="top-btn">
-      {{ backLabel }}
-    </v-btn>
     <AnnouncementBody :title-class="'text-h3'" v-bind="sharedProps">
+      <template v-if="backLink" #title-actions>
+        <BackBtn :text="backLabel" @click="$emit('back')" />
+      </template>
       <template #content><slot name="content"><div v-html="content" /></slot></template>
     </AnnouncementBody>
   </FocusCard>
@@ -42,6 +42,7 @@ import { computed } from 'vue'
 import FocusCard from './FocusCard.vue'
 import AnnouncementBody from './AnnouncementBody.vue'
 import { useIdiTranslate } from '../locale'
+import BackBtn from './BackBtn.vue'
 
 const props = defineProps({
   title: {

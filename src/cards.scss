@@ -203,6 +203,23 @@
   color: rgb(var(--v-theme-linkText));
 }
 
+/* Title row: page title (h3 size) left, buttons (back, share) right */
+.title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.title-row > .v-card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* button (3rem) centered on the capitals of the first title line (line 1.25 x 1.75rem; capitals 1px below its middle) */
+.title-row > .v-btn {
+  margin-top: calc((1.25 * 1.75rem - 3rem) / 2 + 1px);
+}
+
 /* No top margin when button is first child or marked .top-btn */
 .v-btn.top-btn,
 .v-card.focus-card .v-btn.top-btn,

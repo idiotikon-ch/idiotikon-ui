@@ -89,6 +89,7 @@
 
   /* main title and subtitle only, not those of nested cards */
   .v-card.focus-card > .v-card-title,
+  .v-card.focus-card > .title-row > .v-card-title,
   .v-card.focus-card > .v-card-item .v-card-title,
   .v-card.focus-card > .v-card-subtitle,
   .v-card.focus-card > .v-card-item .v-card-subtitle {
@@ -96,8 +97,14 @@
   }
 
   .v-card.focus-card > .v-card-title,
+  .v-card.focus-card > .title-row > .v-card-title,
   .v-card.focus-card > .v-card-item .v-card-title {
     font-size: 1.5rem;
+  }
+
+  /* title row: button centered on the first title line (h3 size here 1.5rem) */
+  .title-row > .v-btn {
+    margin-top: calc((1.25 * 1.5rem - 3rem) / 2 + 1px);
   }
 
   /* accordion: padding like the inner cards */
