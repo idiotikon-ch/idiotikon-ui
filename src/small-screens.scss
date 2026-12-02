@@ -28,6 +28,11 @@
     padding: 0.75rem;
   }
 
+  /* cards on the page reach the screen edge: square corners (nested cards keep theirs) */
+  .idi-container .v-card:not(.v-card .v-card) {
+    border-radius: 0;
+  }
+
   .v-card.sidebar {
     margin-bottom: 0.5rem;
   }
