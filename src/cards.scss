@@ -82,7 +82,7 @@
 .v-card.sidebar {
   @include card-base;
   margin-bottom: 1.5rem;
-  padding: 1.5rem;
+  padding: 1.25rem;
 }
 
 /* Sidebar-specific overrides */
@@ -101,6 +101,12 @@
 
 .v-card.sidebar .v-img {
   margin-top: 1.5rem;
+}
+
+/* Image right after the title: the title's padding is the gap */
+.v-card.sidebar > .v-card-title + .v-img,
+.v-card.sidebar > .v-card-title + .image-tile .v-img {
+  margin-top: 0;
 }
 
 

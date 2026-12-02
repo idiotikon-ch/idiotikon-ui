@@ -1,0 +1,160 @@
+@use 'sass:map';
+@use 'vuetify/settings' as vuetify;
+
+/* SMALL SCREENS (sm and down) */
+/* Loaded last, so it overrides cards, typography and utils */
+
+@media #{map.get(vuetify.$display-breakpoints, 'sm-and-down')} {
+  /* Less spacing: one gap for page margins, column gaps and sidebars; content and accordions of a focus card stay aligned */
+  .idi-container > .v-row.v-row--density-default {
+    --v-col-gap-x: 0.5rem;
+    --v-col-gap-y: 0.5rem;
+  }
+
+  /* tile grids inside a focus card: same gap as between nested cards */
+  .v-card.focus-card .v-row.v-row--density-default {
+    --v-col-gap-x: 0.75rem;
+    --v-col-gap-y: 0.75rem;
+  }
+
+  /* all inner tiles (preview, teaser, content tile text): same padding */
+  .v-card.content-tile .content-tile-body,
+  .v-card.focus-card .v-card.content-tile .content-tile-body {
+    padding: 0.5rem;
+  }
+
+  .v-card.focus-card,
+  .v-card.sidebar {
+    padding: 0.75rem;
+  }
+
+  .v-card.sidebar {
+    margin-bottom: 0.5rem;
+  }
+
+  /* sidebar: 1rem between title and text */
+  .v-card.sidebar .v-card-title {
+    padding-bottom: 0.5rem;
+  }
+
+  .v-card.sidebar .v-card-text,
+  .v-card.sidebar .v-img,
+  .v-card.sidebar > .v-card-title + * {
+    padding-top: 0;
+    margin-top: 0.5rem;
+  }
+
+  /* image right after the title: the title's padding is the gap */
+  .v-card.sidebar > .v-card-title + :is(.v-img, .image-tile),
+  .v-card.sidebar > .v-card-title + .image-tile .v-img {
+    margin-top: 0;
+  }
+
+  .v-card.preview-tile,
+  .v-card.focus-card .v-card.preview-tile,
+  .v-card.teaser,
+  .v-card.preview-tile.teaser,
+  .v-card.focus-card .v-card.preview-tile.teaser {
+    padding: 0.5rem;
+  }
+
+  .v-card.focus-card > .v-card {
+    margin-bottom: 0.75rem;
+  }
+
+  /* h5 card titles (nested, teaser, content and sidebar cards): about 7/8 like the focus card title */
+  .v-card.focus-card .v-card .v-card-title,
+  .v-card.preview-tile .v-card-title,
+  .v-card.teaser .v-card-title,
+  .v-card.content-tile .v-card-title,
+  .v-card.sidebar .v-card-title {
+    font-size: 1.125rem;
+    line-height: 1.375rem;
+  }
+
+  /* subtitles of those cards (author, date): a step below the body text */
+  .v-card.focus-card .v-card .v-card-subtitle,
+  .v-card.focus-card .v-card.preview-tile .v-card-subtitle,
+  .v-card.preview-tile .v-card-subtitle,
+  .v-card.teaser .v-card-subtitle,
+  .v-card.content-tile .v-card-subtitle,
+  .v-card.sidebar .v-card-subtitle {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+
+    p, a {
+      font-size: inherit;
+    }
+  }
+
+  /* main title and subtitle only, not those of nested cards */
+  .v-card.focus-card > .v-card-title,
+  .v-card.focus-card > .v-card-item .v-card-title,
+  .v-card.focus-card > .v-card-subtitle,
+  .v-card.focus-card > .v-card-item .v-card-subtitle {
+    padding-bottom: 1.25rem;
+  }
+
+  .v-card.focus-card > .v-card-title,
+  .v-card.focus-card > .v-card-item .v-card-title {
+    font-size: 1.5rem;
+  }
+
+  /* accordion: title and text aligned, like the inner cards */
+  .accordion-root .v-expansion-panel-title,
+  .accordion-root .v-expansion-panel-text__wrapper {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  /* panel titles: body size (still bold on the colored bar), so they do not outweigh the card titles */
+  .accordion-root .v-expansion-panel-title.accordion-title {
+    font-size: 1rem;
+    line-height: 1.25rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  /* Titles: h3, h4 and h5 about 7/8 the size; h6 and below unchanged */
+  .text-h3 {
+    font-size: 1.5rem !important;
+  }
+
+  .text-h4,
+  .section-title-h4,
+  .v-card.focus-card .section-title-h4,
+  .accordion-title-h4 {
+    font-size: 1.3125rem !important;
+  }
+
+  .text-h5,
+  .section-title-h5,
+  .v-card.focus-card .section-title-h5 {
+    font-size: 1.125rem !important;
+    line-height: 1.375rem !important;
+  }
+
+  .content-section-titles-h5 :is(h1, h2, h3, h4, h5, h6),
+  .v-card.focus-card .content-section-titles-h5 :is(h1, h2, h3, h4, h5, h6),
+  .content-section-titles h3,
+  .cms-content h3,
+  .v-card.focus-card .content-section-titles h3,
+  .v-card.focus-card .cms-content h3 {
+    font-size: 1.125rem;
+    line-height: 1.375rem;
+  }
+
+  .content-section-titles h1,
+  .cms-content h1,
+  .v-card.focus-card .content-section-titles h1,
+  .v-card.focus-card .cms-content h1 {
+    font-size: 1.5rem;
+  }
+
+  .content-section-titles h2,
+  .cms-content h2,
+  .v-card.focus-card .content-section-titles h2,
+  .v-card.focus-card .cms-content h2 {
+    font-size: 1.3125rem;
+  }
+}

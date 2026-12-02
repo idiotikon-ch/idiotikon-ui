@@ -2,7 +2,7 @@
   <v-container
     v-bind="$attrs"
     fluid
-    class="idi-container my-10 pa-0"
+    class="idi-container my-2 my-md-10 pa-0"
     :style="containerStyle"
   >
     <slot />
