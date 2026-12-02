@@ -1,4 +1,5 @@
 export { createIdiotikonVuetify } from './vuetify';
+export { fitHyphens, FIT_HYPHENS_SELECTOR } from './fitHyphens';
 export { idiotikonUiMessages, createIdiotikonLocaleMessages, useIdiTranslate } from './locale';
 export { default as CurtainTile } from './components/CurtainTile.vue';
 export { default as ImageContentTile } from './components/ImageContentTile.vue';

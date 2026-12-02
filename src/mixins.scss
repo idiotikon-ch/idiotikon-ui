@@ -14,6 +14,15 @@
   hyphens: manual !important;
 }
 
+/* Whole words wrap; hyphenation (soft hyphens first) only where a word is wider than its line (.hyphens-fit, set by fitHyphens) */
+@mixin fit-hyphens {
+  hyphens: none !important;
+
+  &.hyphens-fit {
+    hyphens: auto !important;
+  }
+}
+
 /* Typography mixins — pass true for !important (Vuetify overrides, section titles) */
 @mixin text-h3($important: false) {
   @if $important {
@@ -173,9 +182,9 @@
     color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
   }
 
-  /* No title hyphenation; only manual soft hyphens */
+  /* Title hyphenation only for words wider than the line */
   .v-card-title {
-    @include manual-hyphens;
+    @include fit-hyphens;
   }
 
   /* Title links: no underline */

@@ -75,3 +75,22 @@
   color: rgba(var(--v-theme-on-surface), var(--v-high-emphasis-opacity));
   padding-bottom: 0 !important;
 }
+
+
+/* HYPHENATION */
+/* Headings: whole words wrap; hyphenation only where a word is wider than its line (.hyphens-fit, set by fitHyphens). */
+/* Card titles get the same via the fit-hyphens mixin in card-base. */
+.v-card-title,
+.v-card-subtitle,
+.v-card.focus-card > .v-card-subtitle,
+.v-card.focus-card .v-card-subtitle:first-of-type,
+.section-title-h4,
+.section-title-h5,
+.section-title-h6,
+.cms-content :is(h1, h2, h3, h4, h5, h6),
+.content-section-titles :is(h1, h2, h3, h4, h5, h6),
+.v-expansion-panel-title,
+.curtain-title,
+.curtain-title-measure {
+  @include fit-hyphens;
+}
