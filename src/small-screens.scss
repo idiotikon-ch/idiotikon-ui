@@ -28,11 +28,6 @@
     padding: 0.75rem;
   }
 
-  /* cards and sheets on the page reach the screen edge: square corners, also against .rounded (nested ones keep theirs) */
-  .idi-container :is(.v-card, .v-sheet):not(:is(.v-card, .v-sheet) :is(.v-card, .v-sheet)) {
-    border-radius: 0 !important;
-  }
-
   .v-card.sidebar {
     margin-bottom: 0.5rem;
   }
@@ -173,5 +168,13 @@
   .v-card.focus-card .content-section-titles h2,
   .v-card.focus-card .cms-content h2 {
     font-size: 1.3125rem;
+  }
+}
+
+/* PHONES (xs, one column) */
+@media #{map.get(vuetify.$display-breakpoints, 'xs')} {
+  /* cards and sheets on the page reach the screen edge: square corners, also against .rounded (nested ones keep theirs) */
+  .idi-container :is(.v-card, .v-sheet):not(:is(.v-card, .v-sheet) :is(.v-card, .v-sheet)) {
+    border-radius: 0 !important;
   }
 }
