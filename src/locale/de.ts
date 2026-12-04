@@ -15,6 +15,10 @@ export const de: IdiMessages = {
   scrollToTop: {
     tooltip: 'Nach oben',
   },
+  imageViewer: {
+    zoomIn: 'Vergrössern',
+    zoomOut: 'Verkleinern',
+  },
   searchField: {
     placeholder: 'Suche',
   },

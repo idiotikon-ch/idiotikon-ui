@@ -13,6 +13,10 @@ export interface IdiMessages {
   scrollToTop: {
     tooltip: string
   }
+  imageViewer: {
+    zoomIn: string
+    zoomOut: string
+  }
   searchField: {
     placeholder: string
   }
