@@ -1,7 +1,7 @@
 <template>
   <div class="image-tile" :style="{ width: widthValue }">
     <v-hover v-slot="{ isHovering, props: hoverProps }">
-      <v-card v-bind="hoverProps" class="image-tile-card" @click="handleClick">
+      <v-card v-bind="hoverProps" class="image-tile-card" :class="{ 'cursor-zoom-in': !disableViewer }" @click="handleClick">
         <v-img :src="image.src" :alt="image.alt || image.title || ''" cover :aspect-ratio="aspectRatio">
           <!-- Magnify button on hover (only when the tile opens the viewer) -->
           <v-btn v-show="isHovering && !disableViewer" :icon="mdiMagnifyScan" color="black" variant="flat"

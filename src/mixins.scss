@@ -134,13 +134,15 @@
   }
 }
 
-/* Apply to img tags to constrain markdown-rendered images: */
-/* full width on small screens, natural size capped on large */
+/* Apply to img tags to constrain markdown-rendered images (not the img inside a v-img): */
+/* never wider than the text; CMS width, on phones natural size */
 @mixin normalized-img {
-  img {
+  img:not(.v-img__img) {
     max-width: 100%;
-    @media #{map.get(vuetify.$display-breakpoints, 'sm-and-down')} {
-      width: 100% !important;
+    height: auto;
+    /* phones (one column): CMS widths like 33% would be too small */
+    @media #{map.get(vuetify.$display-breakpoints, 'xs')} {
+      width: auto !important;
     }
   }
 }

@@ -28,6 +28,12 @@
   color: rgb(var(--v-theme-linkText));
 }
 
+/* Elements that open an image viewer: magnifier cursor, also over card links inside */
+.cursor-zoom-in,
+.cursor-zoom-in * {
+  cursor: zoom-in !important;
+}
+
 /* Link style for non-link elements */
 .link-style {
   @include content-link;

@@ -1,6 +1,6 @@
 <template>
   <v-card 
-    :class="['general-tile', tileClass]"
+    :class="['general-tile', tileClass, { 'general-tile--clickable': isClickable }]"
     :href="isClickable ? link : undefined"
     :to="isInternalLink ? link : undefined"
     :target="linkTarget !== '_self' ? linkTarget : undefined"
@@ -29,7 +29,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useAttrs } from 'vue'
 import ImageTile from './ImageTile.vue'
 
 const props = defineProps({
@@ -67,16 +67,18 @@ const emit = defineEmits<{
   click: [link: string, target: string]
 }>()
 
+// also a link given as to/href (falls through to the v-card)
+const attrs = useAttrs()
 const isClickable = computed(() => {
-  return !!props.link && props.linkTarget !== 'image'
+  return (!!props.link && props.linkTarget !== 'image') || !!attrs.to || !!attrs.href
 })
 
 const isInternalLink = computed(() => {
-  return isClickable.value && props.link.startsWith('/') && props.linkTarget !== '_blank'
+  return !!props.link && props.link.startsWith('/') && !['_blank', 'image'].includes(props.linkTarget)
 })
 
 function handleClick() {
-  if (isClickable.value) {
+  if (props.link && props.linkTarget !== 'image') {
     emit('click', props.link, props.linkTarget)
   }
 }
@@ -89,12 +91,14 @@ export default {
 </script>
 
 <style scoped>
+/* hand only on tiles with a link (Vuetify 4 sets no v-card--hover class) */
 .general-tile {
-  cursor: pointer;
+  cursor: default;
 }
 
-.general-tile:not(.v-card--hover) {
-  cursor: default;
+.general-tile.general-tile--clickable,
+.general-tile.general-tile--clickable * {
+  cursor: pointer;
 }
 
 .tile-image {
