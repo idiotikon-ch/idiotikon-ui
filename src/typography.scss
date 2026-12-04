@@ -48,6 +48,16 @@
   @include heading-inherit;
 }
 
+/* Title classes in markdown content (the app sets them on CMS headings): no heading padding above, */
+/* 1rem space above except at the start; !important against the heading rules of .cms-content (utils) */
+.cms-content :is(.section-title-h4, .section-title-h5, .section-title-h6) {
+  padding-top: 0 !important;
+}
+
+.cms-content :is(.section-title-h4, .section-title-h5, .section-title-h6):not(:first-child) {
+  margin-top: 1rem !important;
+}
+
 /* Markdown content: normalize headings to match card typography */
 /* Each level has a distinct size; h1 capped at page title size (1.75rem) */
 .content-section-titles,
